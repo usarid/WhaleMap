@@ -130,6 +130,23 @@ for (f in static_files) {
   }
 }
 
+# synthetic sandbox data ----------------------------------------------------
+# If synthetic/ENABLED exists, (re)build fake West Coast data at startup when it
+# is missing or more than a day old, so the default "last 14 days" view is never empty.
+default_species = 'right'
+if (file.exists('synthetic/ENABLED')) {
+  default_species = c('humpback', 'blue', 'fin', 'gray')
+  ofile = 'data/processed/observations.fst'
+  stale = !file.exists(ofile) ||
+    difftime(Sys.time(), file.mtime(ofile), units = 'hours') > 24
+  if (stale) {
+    message('Building synthetic West Coast data...')
+    unlink('data/interim', recursive = TRUE)
+    source('synthetic/make_synthetic_westcoast.R', local = new.env())
+    source('R/combine.R', local = new.env())
+  }
+}
+
 # read in platform names
 load('data/processed/names.rda')
 

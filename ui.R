@@ -152,8 +152,11 @@ body <- dashboardBody(
                                                    "Fin whale" = "fin",
                                                    "Blue whale" = "blue",
                                                    "Sei whale" = "sei",
-                                                   "Humpback whale" = "humpback"), 
-                                       selected = "right", 
+                                                   "Humpback whale" = "humpback",
+                                                   "Gray whale" = "gray",
+                                                   "Minke whale" = "minke",
+                                                   "Killer whale" = "killer"), 
+                                       selected = default_species, 
                                        multiple = T),
                            
                            hr(),

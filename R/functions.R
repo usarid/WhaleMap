@@ -56,7 +56,7 @@ clean_latlon = function(d){
 
 qc_latlon = function(df){
   # longitude
-  bad_lon = which(df$lon < -95 | df$lon > 25 | df$lon == 0)
+  bad_lon = which(df$lon < -180 | df$lon > 25 | df$lon == 0)  # was -95, which dropped all Pacific data
   if(length(bad_lon)>0){
     df$lon[bad_lon] = NA
     message(length(bad_lon), ' points exceeded longitude boundaries! Setting to NA...')  

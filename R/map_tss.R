@@ -147,6 +147,9 @@ tss_polygons = do.call(rbind, tp2)
 
 # process US tss ----------------------------------------------------------
 
+# read in data
+tss_usa = sf::st_read('data/raw/tss/shippinglanes/', quiet = TRUE)
+
 # define bounding box
 tss_bbox = sf::st_bbox(
   c(
