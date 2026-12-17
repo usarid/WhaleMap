@@ -6453,7 +6453,7 @@
       "checksum": "3bf23d0e7e1e34c1740790439e3d3349"
     },
     "R/combine.R": {
-      "checksum": "3ec3df0905f23df7a76268190a67a055"
+      "checksum": "78ef0d4c5076610ecfd8d1e22b2acb3f"
     },
     "R/functions.R": {
       "checksum": "bee7d60c2898c5478cb19c1bb1fd913b"
@@ -6594,7 +6594,7 @@
       "checksum": "af5aef3435976cb7d5f42aea6d9c274f"
     },
     "SANDBOX.md": {
-      "checksum": "50f8a8f7d5e6260981b93185e33f90a5"
+      "checksum": "cad2e7e0306d4f0870491ef0f3f7b43c"
     },
     "WhaleMap.Rproj": {
       "checksum": "dc81e2f6c20bea3f042614b6b35aa1a1"
@@ -6603,7 +6603,7 @@
       "checksum": "1a9bbcd71b4511d60d1a3545237d84fa"
     },
     "global.R": {
-      "checksum": "7eb3ca1d5c75f2e6858f768709508d47"
+      "checksum": "3fd86de5f4ac65841e503abb036fe0fb"
     },
     "icons/buoy.png": {
       "checksum": "7e4bcdb3d870437090ac7b6c7af07cb5"
@@ -6663,13 +6663,13 @@
       "checksum": "e80d97064b432ed0a033659461dc759f"
     },
     "synthetic/make_synthetic_westcoast.R": {
-      "checksum": "8e38091b35a3b1da358815b7a4318e50"
+      "checksum": "ae8d10ce94a36958d2942032f0689d64"
     },
     "synthetic/write_manifest.py": {
       "checksum": "2a8bf54577808f9f31920b6b25bc79a9"
     },
     "ui.R": {
-      "checksum": "5799e9f0ee905caaa14b3658ba21c27c"
+      "checksum": "dbfdbe9b22582e0074ec212edb3cab21"
     }
   },
   "users": null

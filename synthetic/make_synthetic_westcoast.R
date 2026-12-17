@@ -7,6 +7,18 @@
 ## ALL VALUES ARE FAKE. For software testing only.
 
 set.seed(42)
+
+# Species mix, roughly what central California sees in winter (Dec-Jan):
+# gray whales migrating south close to shore, humpbacks lingering, fewer blue
+# whales (mostly gone after fall), fin and minke year-round, transient killer
+# whales, sperm whales offshore. Weights are illustrative, not survey statistics.
+visual_species = c(gray = .32, humpback = .34, blue = .06, fin = .09,
+                   minke = .08, killer = .07, sperm = .04)
+aerial_species = c(gray = .45, humpback = .30, blue = .05, fin = .07,
+                   minke = .05, killer = .05, sperm = .03)
+# acoustic: blue/fin/humpback calls are routinely detected; gray rarely vocalize
+acoustic_species = c(humpback = .40, fin = .32, blue = .18, killer = .07, sperm = .03)
+pick = function(w, n) sample(names(w), n, TRUE, prob = w)
 suppressPackageStartupMessages({library(dplyr); library(lubridate)})
 dir.create('data/interim', recursive = TRUE, showWarnings = FALSE)
 
@@ -37,7 +49,7 @@ for(d in as.list(days[seq(1, length(days), by = 3)])){
   k = sample(nrow(v), 6)
   obs[[length(obs)+1]] = data.frame(
     time = v$time[k], lon = v$lon[k], lat = v$lat[k],
-    species = sample(c('humpback','blue','fin'), 6, TRUE, c(.6,.25,.15)),
+    species = pick(visual_species, 6),
     score = sample(c('sighted','possibly sighted'), 6, TRUE, c(.8,.2)),
     number = sample(1:4, 6, TRUE), calves = 0,
     platform = 'vessel', name = v$name[1], id = v$id[1], source = 'WhaleMap')
@@ -53,7 +65,7 @@ for(d in as.list(days[seq(2, length(days), by = 4)])){
   k = sample(nrow(p), 4)
   obs[[length(obs)+1]] = data.frame(
     time = p$time[k], lon = p$lon[k], lat = p$lat[k],
-    species = sample(c('humpback','blue'), 4, TRUE),
+    species = pick(aerial_species, 4),
     score = 'sighted', number = sample(1:6, 4, TRUE), calves = 0,
     platform = 'plane', name = p$name[1], id = p$id[1], source = 'WhaleMap')
 }
@@ -67,7 +79,7 @@ trk[[length(trk)+1]] = b
 k = sample(nrow(b), 40)
 obs[[length(obs)+1]] = data.frame(
   time = b$time[k], lon = b$lon[k], lat = b$lat[k],
-  species = sample(c('blue','fin','humpback'), 40, TRUE),
+  species = pick(acoustic_species, 40),
   score = sample(c('detected','possibly detected'), 40, TRUE, c(.6,.4)),
   number = NA, calves = NA,
   platform = 'buoy', name = b$name[1], id = b$id[1], source = 'WhaleMap')

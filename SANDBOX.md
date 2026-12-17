@@ -6,14 +6,14 @@ Branch `westcoast-sandbox` runs WhaleMap on **synthetic** (fake) West Coast data
 
 - `R/functions.R`: `qc_latlon()` accepted only longitudes east of -95, which silently discarded every Pacific point. Now -180.
 - `R/map_tss.R`: restores the `st_read()` of the US shipping lanes that the `rgdal` -> `sf` migration dropped.
-- `R/combine.R`, `ui.R`: adds gray, minke and killer whales to the species list.
+- `R/combine.R`, `ui.R`: adds gray, minke, killer and sperm whales to the species list.
 - `global.R`: when `synthetic/ENABLED` exists, builds synthetic data at startup if it is missing or over a day old, and defaults the species filter to West Coast species. Delete `synthetic/ENABLED` to run on real data.
 - `.Rprofile`: skips renv activation on Posit Connect (`R_CONFIG_ACTIVE=rsconnect`).
 - `manifest.json`: package list for Posit Connect, generated from `renv.lock` by `synthetic/write_manifest.py`.
 
 ## Synthetic data
 
-`synthetic/make_synthetic_westcoast.R` writes WhaleMap's interim format for California Dungeness crab Zone 3 (Pigeon Point to the Sonoma/Mendocino line): a vessel transect every 3 days, an aerial survey twice a week, and a moored acoustic buoy off Bodega Head, about 7,500 track points and 100 humpback, blue and fin observations over 3 weeks. `R/combine.R` then builds `data/processed/`. The app password is a placeholder (`local-admin`), not a secret.
+`synthetic/make_synthetic_westcoast.R` writes WhaleMap's interim format for California Dungeness crab Zone 3 (Pigeon Point to the Sonoma/Mendocino line): a vessel transect every 3 days, an aerial survey twice a week, and a moored acoustic buoy off Bodega Head, about 7,500 track points and 100 observations over 3 weeks, with a winter central-California species mix (gray, humpback, blue, fin, minke, killer and sperm whales). `R/combine.R` then builds `data/processed/`. The app password is a placeholder (`local-admin`), not a secret.
 
 ## Run locally
 

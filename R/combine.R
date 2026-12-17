@@ -51,7 +51,7 @@ obs = suppressWarnings(bind_rows(OBS))
 # obs = obs[!duplicated(obs[,c('lat', 'lon', 'date', 'time', 'species', 'number')]),]
 
 # select only focal species, and reset factor levels
-obs = obs[obs$species %in% c('right', 'fin', 'sei', 'humpback', 'blue', 'gray', 'minke', 'killer'),]
+obs = obs[obs$species %in% c('right', 'fin', 'sei', 'humpback', 'blue', 'gray', 'minke', 'killer', 'sperm'),]
 obs$species = factor(obs$species)
 
 # round position to reasonable number of digits

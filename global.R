@@ -135,7 +135,7 @@ for (f in static_files) {
 # is missing or more than a day old, so the default "last 14 days" view is never empty.
 default_species = 'right'
 if (file.exists('synthetic/ENABLED')) {
-  default_species = c('humpback', 'blue', 'fin', 'gray')
+  default_species = c('gray', 'humpback', 'blue', 'fin', 'minke', 'killer', 'sperm')
   ofile = 'data/processed/observations.fst'
   stale = !file.exists(ofile) ||
     difftime(Sys.time(), file.mtime(ofile), units = 'hours') > 24
