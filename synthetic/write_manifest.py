@@ -8,7 +8,9 @@ import json, hashlib, os, subprocess
 lock = json.load(open('renv.lock'))
 packages = {}
 for name, d in lock['Packages'].items():
-    desc = {k: v for k, v in d.items() if k not in ('Source', 'Requirements', 'Hash', 'RemoteType')}
+    # renv 1.x stores Depends/Imports/etc. as lists; manifest DESCRIPTION fields must be strings
+    desc = {k: (', '.join(v) if isinstance(v, list) else str(v)) for k, v in d.items()
+            if k not in ('Source', 'Requirements', 'Hash', 'RemoteType')}
     desc['Repository'] = 'CRAN'
     packages[name] = {"Source": "CRAN", "Repository": "https://cloud.r-project.org", "description": desc}
 
@@ -20,7 +22,7 @@ files = {f: {"checksum": hashlib.md5(open(f, 'rb').read()).hexdigest()}
          if os.path.isfile(f) and not f.startswith(skip_dirs) and f not in skip_files}
 
 manifest = {
-    "version": 1, "locale": "en_US", "platform": "4.4.3",
+    "version": 1, "locale": "en_US", "platform": lock["R"]["Version"],
     "metadata": {"appmode": "shiny", "primary_rmd": None, "primary_html": None,
                  "content_category": None, "has_parameters": False},
     "packages": packages, "files": files, "users": None,
